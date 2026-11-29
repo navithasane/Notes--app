@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Notes App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            padding: 10px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin: 10px;
+        }
+
+        .note {
+            background-color: white;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Personal Notes App</h1>
+
+    <p>Write your notes here:</p>
+
+    <textarea id="noteInput"
+    placeholder="Enter your note"></textarea>
+
+    <br>
+
+    <button onclick="addNote()">Add Note</button>
+
+    <h2>My Notes</h2>
+
+    <div id="notesList"></div>
+
+    <script>
+        function addNote() {
+
+            let note = document.getElementById("noteInput").value;
+
+            if (note.trim() === "") {
+                alert("Please enter a note!");
+                return;
+            }
+
+            let newNote = document.createElement("div");
+
+            newNote.className = "note";
+
+            newNote.textContent = note;
+
+            document.getElementById("notesList").appendChild(newNote);
+
+            document.getElementById("noteInput").value = "";
+        }
+    </script>
+
+</body>
+</html>
